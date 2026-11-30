@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import Certificates from "../sections/Certificates";
 import ContactForm from "../sections/ContactForm";
 import CursorBackground from "../effects/CursorBackground";
 import CursorEffect, { type CursorEffectStyle } from "../effects/CursorEffect";
@@ -55,6 +56,7 @@ function HomePageContent() {
         <Experience />
         <Services />
         <Projects />
+        <Certificates />
         <ContactForm />
       </main>
       <SiteFooter />

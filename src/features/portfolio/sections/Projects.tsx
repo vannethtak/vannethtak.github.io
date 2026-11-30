@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { usePortfolioContent, type Certificate, type Project } from "../data/content";
+import { usePortfolioContent, type Project } from "../data/content";
 import { cn } from "@/shared/lib/utils";
 import { Icon } from "@/shared/ui/Icon";
-import { Reveal } from "@/shared/ui/Reveal";
 import { SectionHead } from "@/shared/ui/SectionHead";
 import { Tag } from "@/shared/ui/Tag";
 
@@ -363,80 +362,9 @@ function ProjectPhoto({
   );
 }
 
-function Seal({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-      <circle
-        cx="24"
-        cy="24"
-        r="21"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeDasharray="4 3"
-      />
-      <circle
-        cx="24"
-        cy="24"
-        r="14.5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      />
-      <path
-        d="m17 24 5 5 9-10"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function CertCard({ cert, onOpen }: { cert: Certificate; onOpen: () => void }) {
-  return (
-    <button
-      onClick={onOpen}
-      className="card-lift group relative flex h-full w-full flex-col overflow-hidden rounded-lg border border-amber/25 bg-panel p-6 text-left hover:border-amber/60"
-    >
-      <Seal className="absolute -right-5 -bottom-6 size-32 text-amber/[0.07] transition-transform duration-500 group-hover:rotate-12" />
-      <div className="flex items-center justify-between">
-        <span className="font-mono text-xs font-semibold tracking-[0.4em] text-amber">
-          COURSERA
-        </span>
-        <span className="grid size-7 place-items-center rounded-full border border-amber/40 text-amber">
-          <Icon name="check" className="size-3.5" />
-        </span>
-      </div>
-      <h4 className="mt-6 font-display text-2xl font-bold leading-snug text-paper transition-colors group-hover:text-amber">
-        {cert.title}
-      </h4>
-      <p className="mt-2 text-sm text-mist">
-        {cert.issuer} — Verified credential
-      </p>
-      <div className="mt-6 flex flex-1 items-end justify-between border-t border-line pt-4">
-        <span className="font-mono text-[10px] tracking-[0.3em] text-dim uppercase">
-          Certificate of Completion
-        </span>
-        <span className="grid size-9 place-items-center rounded-full border border-line text-mist transition-all duration-300 group-hover:border-amber/60 group-hover:text-amber group-hover:rotate-90">
-          <Icon name="plus" className="size-4" />
-        </span>
-      </div>
-    </button>
-  );
-}
-
-type Filter = "projects" | "certificates";
-type Selected =
-  | { kind: "project"; item: Project }
-  | { kind: "cert"; item: Certificate };
-
 export default function Projects() {
-  const { certificates, projects } = usePortfolioContent();
-  const [filter, setFilter] = useState<Filter>("projects");
-  const [selected, setSelected] = useState<Selected | null>(null);
+  const { projects } = usePortfolioContent();
+  const [selected, setSelected] = useState<Project | null>(null);
 
   const [closing, setClosing] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -494,79 +422,42 @@ export default function Projects() {
         <SectionHead
           index="04"
           title="Portfolio"
-          sub="My works and certificates"
+          sub="My works"
         />
 
-        <Reveal>
-          <div className="mb-10 flex flex-wrap gap-2">
-            {(
-              [
-                { id: "projects", label: "Core Projects" },
-                { id: "certificates", label: "Certificates" },
-              ] as { id: Filter; label: string }[]
-            ).map((f) => (
-              <button
-                key={f.id}
-                onClick={() => setFilter(f.id)}
-                className={cn(
-                  "rounded-md border px-5 py-2.5 font-mono text-xs tracking-[0.15em] uppercase transition-all duration-300",
-                  filter === f.id
-                    ? "border-accent bg-accent font-semibold text-ink"
-                    : "border-line text-mist hover:border-accent/50 hover:text-accent",
-                )}
-              >
-                {f.label}
-              </button>
-            ))}
-          </div>
-        </Reveal>
-
-        <div key={filter} className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {filter === "projects"
-            ? projects.map((p, i) => (
-                <button
-                  key={p.id}
-                  onClick={() => setSelected({ kind: "project", item: p })}
-                  className="pop-in card-lift group flex h-full flex-col overflow-hidden rounded-lg border border-line bg-panel text-left hover:border-accent/50"
-                  style={{ animationDelay: `${i * 70}ms` }}
-                >
-                  <div className="p-3">
-                    <ProjectPhoto project={p} />
-                  </div>
-                  <div className="flex flex-1 items-start justify-between gap-3 border-t border-line p-5">
-                    <div className="min-w-0">
-                      <h4 className="font-display text-lg font-bold text-paper transition-colors group-hover:text-accent">
-                        {p.title}
-                      </h4>
-                      <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-mist">
-                        {p.description}
-                      </p>
-                    </div>
-                    <span className="mt-1 grid size-9 shrink-0 place-items-center rounded-full border border-line text-mist transition-all duration-300 group-hover:rotate-90 group-hover:border-accent/60 group-hover:text-accent">
-                      <Icon name="plus" className="size-4" />
-                    </span>
-                  </div>
-                </button>
-              ))
-            : certificates.map((c, i) => (
-                <div
-                  key={c.id}
-                  className="pop-in"
-                  style={{ animationDelay: `${i * 70}ms` }}
-                >
-                  <CertCard
-                    cert={c}
-                    onOpen={() => setSelected({ kind: "cert", item: c })}
-                  />
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {projects.map((p, i) => (
+            <button
+              key={p.id}
+              onClick={() => setSelected(p)}
+              className="pop-in card-lift group flex h-full flex-col overflow-hidden rounded-lg border border-line bg-panel text-left hover:border-accent/50"
+              style={{ animationDelay: `${i * 70}ms` }}
+            >
+              <div className="p-3">
+                <ProjectPhoto project={p} />
+              </div>
+              <div className="flex flex-1 items-start justify-between gap-3 border-t border-line p-5">
+                <div className="min-w-0">
+                  <h4 className="font-display text-lg font-bold text-paper transition-colors group-hover:text-accent">
+                    {p.title}
+                  </h4>
+                  <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-mist">
+                    {p.description}
+                  </p>
                 </div>
-              ))}
+                <span className="mt-1 grid size-9 shrink-0 place-items-center rounded-full border border-line text-mist transition-all duration-300 group-hover:rotate-90 group-hover:border-accent/60 group-hover:text-accent">
+                  <Icon name="plus" className="size-4" />
+                </span>
+              </div>
+            </button>
+          ))}
         </div>
       </div>
 
       {selected && (
         <dialog
           ref={dialogRef}
-          aria-label={selected.item.title}
+          aria-label={selected.title}
           onCancel={(event) => {
             event.preventDefault();
             closePreview();
@@ -589,59 +480,27 @@ export default function Projects() {
             >
               <Icon name="close" className="size-4" />
             </button>
-            {selected.kind === "project" ? (
-              <>
-                <ProjectPhoto
-                  key={selected.item.id}
-                  project={selected.item}
-                  big
-                />
-                <div className="mt-6 flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="font-display text-2xl font-bold text-paper md:text-3xl">
-                    {selected.item.title}
-                  </h3>
-                  <span className="font-mono text-[11px] tracking-[0.25em] text-accent uppercase">
-                    {selected.item.context}
-                  </span>
-                </div>
-                <p className="mt-3 leading-relaxed text-mist">
-                  {selected.item.description}
-                </p>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {selected.item.tags.map((t) => (
-                    <Tag key={t}>{t}</Tag>
-                  ))}
-                </div>
-              </>
-            ) : (
-              <>
-                <div className="relative overflow-hidden rounded-lg border border-amber/30 bg-panel p-4 text-center sm:p-8 md:p-12">
-                  <Seal className="absolute -top-6 -right-6 size-40 text-amber/[0.08]" />
-                  <p className="font-mono text-sm tracking-[0.5em] text-amber">
-                    COURSERA
-                  </p>
-                  <p className="mt-6 font-mono text-[10px] tracking-[0.35em] text-dim uppercase">
-                    Certificate of Completion
-                  </p>
-                  <h3 className="mt-4 font-display text-3xl font-bold text-paper md:text-4xl">
-                    {selected.item.title}
-                  </h3>
-                  <div className="mx-auto mt-6 h-px w-32 bg-amber/40" />
-                  <p className="mt-4 text-mist">
-                    Issued by {selected.item.issuer} · Verified credential
-                  </p>
-                </div>
-                <a
-                  href={selected.item.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-6 inline-flex items-center gap-2 rounded-md bg-amber px-6 py-3 font-mono text-sm font-semibold text-ink transition-all duration-300 hover:brightness-110 hover:shadow-[0_0_28px_rgba(255,194,75,0.3)]"
-                >
-                  Verify Credential
-                  <Icon name="external" className="size-4" />
-                </a>
-              </>
-            )}
+            <ProjectPhoto
+              key={selected.id}
+              project={selected}
+              big
+            />
+            <div className="mt-6 flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="font-display text-2xl font-bold text-paper md:text-3xl">
+                {selected.title}
+              </h3>
+              <span className="font-mono text-[11px] tracking-[0.25em] text-accent uppercase">
+                {selected.context}
+              </span>
+            </div>
+            <p className="mt-3 leading-relaxed text-mist">
+              {selected.description}
+            </p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              {selected.tags.map((t) => (
+                <Tag key={t}>{t}</Tag>
+              ))}
+            </div>
           </div>
         </dialog>
       )}

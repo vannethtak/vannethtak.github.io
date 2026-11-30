@@ -59,6 +59,7 @@ export type Certificate = {
   issuer: string;
   description: string;
   url: string;
+  image?: string;
 };
 
 export type Service = {
@@ -154,9 +155,11 @@ export const stats: Stat[] = [
 export const skills: Skill[] = [
   { name: "Laravel", level: 80 },
   { name: "React", level: 80 },
+  { name: "TypeScript/JavaScript", level: 80 },
   { name: "Tailwind & Bootstrap", level: 80 },
   { name: "Version Control (Git)", level: 80 },
-  { name: "NestJS", level: 70 },
+  { name: "Node.js", level: 70 },
+  { name: "MySQL", level: 70 },
   { name: "Cloud Computing", level: 70 },
 ];
 
@@ -240,6 +243,7 @@ export const certificates: Certificate[] = [
     issuer: "Coursera",
     description: "Coursera Programming with JavaScript",
     url: "https://www.coursera.org/account/accomplishments/verify/WTZZ66KB46D5",
+    image: "/images/certificates/javascript.jpg",
   },
   {
     id: "frontend",
@@ -247,6 +251,7 @@ export const certificates: Certificate[] = [
     issuer: "Coursera",
     description: "Coursera Front-End Development",
     url: "https://www.coursera.org/account/accomplishments/verify/V24NFUPLKBJW",
+    image: "/images/certificates/front-end-development.jpg",
   },
   {
     id: "version-control",
@@ -254,6 +259,7 @@ export const certificates: Certificate[] = [
     issuer: "Coursera",
     description: "Coursera Version Control",
     url: "https://www.coursera.org/account/accomplishments/verify/GR6CYPFDAUNY",
+    image: "/images/certificates/version-control.jpg",
   },
 ];
 
@@ -425,6 +431,20 @@ const PORTFOLIO_CACHE_TIME_MS =
 
 type PortfolioApiResponse = { data: PortfolioContent };
 
+function resolveCertificateImage(cert: Certificate): string | undefined {
+  const image = cert.image?.trim();
+  if (image) return image;
+
+  const title = cert.title.trim().toLowerCase();
+  const url = cert.url.trim();
+  return certificates.find(
+    (fallback) =>
+      fallback.id === cert.id ||
+      fallback.title.trim().toLowerCase() === title ||
+      (url !== "" && fallback.url === url),
+  )?.image;
+}
+
 export async function fetchPortfolioContent(
   signal?: AbortSignal,
 ): Promise<PortfolioContent> {
@@ -442,7 +462,17 @@ export async function fetchPortfolioContent(
   ) {
     throw new Error("Portfolio API returned an invalid response");
   }
-  return content;
+
+  return {
+    ...content,
+    certificates:
+      Array.isArray(content.certificates) && content.certificates.length > 0
+        ? content.certificates.map((cert) => ({
+            ...cert,
+            image: resolveCertificateImage(cert),
+          }))
+        : certificates,
+  };
 }
 
 const PortfolioContentContext = createContext<PortfolioContent>(portfolioContent);

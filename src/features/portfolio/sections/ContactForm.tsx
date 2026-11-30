@@ -79,7 +79,7 @@ export default function ContactForm() {
         aria-hidden
       />
       <div className="relative mx-auto max-w-6xl px-5">
-        <SectionHead index="05" title="Contact" sub="Drop me a message" />
+        <SectionHead index="06" title="Contact" sub="Drop me a message" />
 
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="flex flex-col gap-5 lg:col-span-5">

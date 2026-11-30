@@ -11,6 +11,7 @@ const sections = [
   { id: "resume", label: "Resume", icon: "journal" },
   { id: "services", label: "Services", icon: "layers" },
   { id: "portfolio", label: "Portfolio", icon: "globe" },
+  { id: "certificates", label: "Certificates", icon: "award" },
   { id: "contact", label: "Contact", icon: "mail" },
 ];
 
