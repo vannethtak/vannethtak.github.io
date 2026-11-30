@@ -35,6 +35,14 @@ const ICONS: Record<string, ReactNode> = {
       <path d="m13.5 5-3 14" />
     </>
   ),
+  chess: (
+    <>
+      <path d="M6 20a1 1 0 0 1-1-1v-.5A1.5 1.5 0 0 1 6.5 17h11a1.5 1.5 0 0 1 1.5 1.5v.5a1 1 0 0 1-1 1H6Z" />
+      <path d="M16 17c1-2.5 1.5-5 1.5-7A6 6 0 0 0 11.5 4H9l.5 2L6 9.5a1.5 1.5 0 0 0 .5 2.4l2.5 1" />
+      <path d="M10.5 12.2 8 17" />
+      <circle cx="10.5" cy="8.5" r="0.5" fill="currentColor" />
+    </>
+  ),
   music: (
     <>
       <path d="M9 18V6l10-2v11" />

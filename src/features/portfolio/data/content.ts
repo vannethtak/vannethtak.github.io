@@ -161,7 +161,7 @@ export const skills: Skill[] = [
 ];
 
 export const interests: Interest[] = [
-  { name: "Coding", color: "#f5b759", icon: "code" },
+  { name: "Chess", color: "#f5b759", icon: "chess" },
   { name: "Music", color: "#5b8cff", icon: "music" },
   { name: "Travel", color: "#f0568c", icon: "globe" },
   { name: "Football", color: "#b07cff", icon: "ball" },
